@@ -56,7 +56,7 @@ Lorsque vous demandez de l'aide pour un problème par Discord, votre question se
 
 > <i>Ajouter une nouvelle personne ne fonctionne pas, pouvez vous m'aider?</i>
 
-il est for probable que personne ne répondra.  Le problème pourrait être <i>n'importe où</i>.
+il est fort probable que personne ne répondra.  Le problème pourrait être <i>n'importe où</i>.
 
 Une meilleure question pourrait être:
 

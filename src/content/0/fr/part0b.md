@@ -79,7 +79,7 @@ Même s'il est difficile de s'en apercevoir, la page HTML commence à s'afficher
 La page d'accueil de d'application d'exemple fonctionne comme une <i>application Web traditionnelle</i>. En entrant dans la page, le navigateur va chercher sur le serveur le document HTML détaillant la structure et le contenu textuel de la page.
 
 Le serveur a formé ce document d'une manière ou d'une autre. Le document peut être un fichier texte <i>statique</i> enregistré dans le répertoire du serveur. Le serveur peut également former les documents HTML de manière <i>dynamique</i> selon le code de l'application, en utilisant par exemple les données d'une base de données.
-En l'occurence, le code HTML de l'application a été formé dynamiquement, car il contient des informations sur le nombre de notes créées.
+En l'occurrence, le code HTML de l'application a été formé dynamiquement, car il contient des informations sur le nombre de notes créées.
 
 Le code HTML de la page d'accueil est le suivant :
 
@@ -177,7 +177,7 @@ Nous pouvons essayer d'aller à l'adresse <https://studies.cs.helsinki.fi/exampl
 
 ![](../../images/0/10e.png)
 
-On y retrouve les notes en [JSON](https://en.wikipedia.org/wiki/JSON) "raw data". Par défaut, les navigateurs basés sur Chromium ne sont pas très bons pour afficher les données JSON. Des plugins peuvent être utilisés pour gérer le formatage. Installez, par exemple, [JSONVue](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc) sur Chrome, et rechargez la page. Les données sont maintenant bien formatées :
+On y retrouve les notes en [JSON](https://en.wikipedia.org/wiki/JSON) "raw data" (données brutes). Par défaut, les navigateurs basés sur Chromium ne sont pas très bons pour afficher les données JSON. Des plugins peuvent être utilisés pour gérer le formatage. Installez, par exemple, [JSONVue](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc) sur Chrome, et rechargez la page. Les données sont maintenant bien formatées :
 
 ![Sortie JSON formatée](../../images/0/11e.png)
 
@@ -321,7 +321,7 @@ Enfin, la branche d'arborescence de la variable <em>ul</em> est connectée à sa
 document.getElementById('notes').appendChild(ul)
 ```
 
-### Manipulation du l'objet document depuis la console
+### Manipulation de l'objet document depuis la console
 
 Le noeud le plus haut de l'arborescence DOM d'un document HTML est appelé l'objet <em>document</em>. Nous pouvons effectuer diverses opérations sur une page Web à l'aide de l'API DOM. Vous pouvez accéder à l'objet <em>document</em> en tapant <em>document</em> dans l'onglet Console :
 
@@ -410,7 +410,7 @@ Passons en revue ce qui se passe lorsque la page https://studies.cs.helsinki.fi/
 
 Examinons maintenant comment l'ajout d'une nouvelle note est effectué.
 
-La page Notes contient un formulaire défini par un [élément <form>](https://developer.mozilla.org/fr/docs/Learn/HTML/Forms/Your_first_HTML_form).
+La page Notes contient un formulaire défini par un [élément <form>](https://developer.mozilla.org/fr/docs/Learn_web_development/Extensions/Forms/Your_first_form).
 
 ![](../../images/0/20e.png)
 
@@ -543,7 +543,7 @@ form.onsubmit = function(e) {
 }
 ```
 
-La commande <em>document.getElementById('notes\_form')</em> indique au code de récupérer l'élément de formulaire de la page et d'enregistrer un <i>gestionnaire d'événements</i> pour gérer l'évènement de soumission du formulaire. Le gestionnaire d'événements appelle immédiatement la méthode <em>e.preventDefault()</em> pour empêcher le comportement par défaut de la soumission de formulaire. La méthode par défaut enverrait les données au serveur et provoquerait une nouvelle requête GET, ce que nous ne voulons pas.
+La commande <em>document.getElementById('notes\_form')</em> indique au code de récupérer l'élément de formulaire de la page et d'enregistrer un <i>gestionnaire d'événements</i> pour gérer l'événement de soumission du formulaire. Le gestionnaire d'événements appelle immédiatement la méthode <em>e.preventDefault()</em> pour empêcher le comportement par défaut de la soumission de formulaire. La méthode par défaut enverrait les données au serveur et provoquerait une nouvelle requête GET, ce que nous ne voulons pas.
 
 Ensuite, le gestionnaire d'événements crée une nouvelle note, l'ajoute à la liste des notes avec la commande <em>notes.push(note)</em>, rafraîchit la liste des notes sur la page et envoie la nouvelle note au serveur.
 
@@ -564,7 +564,7 @@ var sendToServer = function(note) {
 
 Le code détermine que les données doivent être envoyées avec une requête HTTP POST et que le type de données doit être JSON. Le type de données est déterminé avec un en-tête <i>Content-type</i>. Ensuite, les données sont envoyées sous forme de chaîne JSON.
 
-Le code d'application est disponible sur <https://github.com/mluukkai/example_app>.
+Le code de l'application est disponible sur <https://github.com/mluukkai/example_app>.
 Il convient de rappeler que l'application est uniquement destinée à démontrer les concepts du cours. Son code suit un style de développement médiocre par bien des aspects et ne doit pas être utilisé comme exemple lors de la création de vos propres applications. Il en va de même pour les URL utilisées. L'URL <i>new\_note\_spa</i>, à laquelle les nouvelles notes sont envoyées, ne respecte pas les meilleures pratiques actuelles.
 
 ### Bibliothèques JavaScript
@@ -575,7 +575,7 @@ Au lieu d'utiliser uniquement JavaScript et l'API DOM, différentes bibliothèqu
 
 jQuery a été développé à l'époque où les applications Web suivaient principalement le style traditionnel du serveur générant des pages HTML, dont la fonctionnalité était améliorée du côté du navigateur à l'aide de JavaScript écrit avec jQuery. L'une des raisons du succès de jQuery était sa compatibilité revendiquée entre navigateurs. La bibliothèque fonctionnait quel que soit le navigateur ou la société qui l'avait créée, il n'y avait donc pas besoin de solutions spécifiques par navigateur. De nos jours, l'utilisation de jQuery n'est plus aussi justifiée compte tenu de l'avancement de JavaScript, et les navigateurs les plus populaires supportent généralement bien les fonctionnalités de base.
 
-L'essor des applications à page unique a engendré des méthodes de développement Web plus "modernes" que jQuery. Le favori d'une première vague de développeurs était [BackboneJS](http://'backbonejs.org/). Après son [lancement](https://github.com/angular/angular.js/blob/master/CHANGELOG.md#100-temporal-domination-2012-06-13) en 2012, Google [AngularJS](https: //angularjs.org/) est rapidement devenu une quasi norme de facto du développement Web moderne.
+L'essor des applications à page unique a engendré des méthodes de développement Web plus "modernes" que jQuery. Le favori d'une première vague de développeurs était [BackboneJS](http://backbonejs.org/). Après son [lancement](https://github.com/angular/angular.js/blob/master/CHANGELOG.md#100-temporal-domination-2012-06-13) en 2012, Google [AngularJS](https://angularjs.org) est rapidement devenu une quasi norme de facto du développement Web moderne.
 
 Cependant, la popularité d'Angular a chuté en octobre 2014 après que [l'équipe d'Angular a annoncé que le support de la version 1 prendrait fin](https://jaxenter.com/angular-2-0-announcement-backfires-112127.html), et qu'Angular 2 ne serait pas rétrocompatible avec la première version. Angular 2 et les versions plus récentes n'ont pas été accueillies très chaleureusement.
 
@@ -588,7 +588,7 @@ La position de React semble aujourd'hui dominante, mais le monde de JavaScript e
 
 Que signifie le nom du cours, <i>Développement Web Full Stack</i> ? Le full stack est un mot à la mode dont tout le monde parle, alors que personne ne sait vraiment ce que cela signifie. Ou du moins, il n'y a pas de définition convenue pour le terme.
 
-Preque toutes les applications Web ont (au moins) deux "couches": le navigateur, étant plus proche de l'utilisateur final, est la couche supérieure et le serveur contitue la couche inférieure. Il y a souvent aussi une couche de base de données sous le serveur. On peut donc penser à l'<i>architecture</i> d'une application web comme une sorte de <i>pile (stack)</i> de couches.
+Presque toutes les applications Web ont (au moins) deux "couches": le navigateur, étant plus proche de l'utilisateur final, est la couche supérieure et le serveur constitue la couche inférieure. Il y a souvent aussi une couche de base de données sous le serveur. On peut donc penser à l'<i>architecture</i> d'une application web comme une sorte de <i>pile (stack)</i> de couches.
 
 Souvent, on parle aussi du [frontend et du backend](https://en.wikipedia.org/wiki/Front_and_back_ends). Le navigateur est le frontend, la partie client, et le code JavaScript qui s'exécute sur le navigateur est le code de la partie client. Le serveur, quant à lui, est le backend.
 
@@ -596,7 +596,7 @@ Dans le cadre de ce cours, le développement web full stack signifie que nous no
 
 Nous allons coder le backend avec JavaScript, en utilisant l'environnement d'exécution [Node.js](https://nodejs.org/en/). L'utilisation du même langage de programmation pour le backend et le frontend confère au développement d'une application web complète une toute nouvelle dimension. Cependant, il n'est pas obligatoire pour le développement Web "full-stack" d'utiliser le même langage de programmation (JavaScript) pour toutes les parties de  l'application.
 
-Auparavant, il était plus courant pour les développeurs de se spécialiser dans une de ses parties, par exemple le backend. Les technologies sur le backend et le frontend étaient assez différentes. Avec la tendance Full stack, il est devenu courant pour les développeurs de maîtriser toutes les couches de l'application et de la base de données. Souvent, les développeurs full stack doivent également avoir suffisamment de compétences en configuration et en administration pour faire fonctionner leur application, par exemple dans le cloud.
+Auparavant, il était plus courant pour les développeurs de se spécialiser dans une de ces parties, par exemple le backend. Les technologies sur le backend et le frontend étaient assez différentes. Avec la tendance Full stack, il est devenu courant pour les développeurs de maîtriser toutes les couches de l'application et de la base de données. Souvent, les développeurs full stack doivent également avoir suffisamment de compétences en configuration et en administration pour faire fonctionner leur application, par exemple dans le cloud.
 
 ### Fatigue JavaScript
 
@@ -604,7 +604,7 @@ Le développement Web est difficile à bien des égards. Les choses se passent d
 
 Le monde de JavaScript se développe rapidement, ce qui apporte son lot de défis. Les outils, les bibliothèques et le langage lui-même sont en constante évolution. Certains commencent à en avoir assez du changement constant et ont inventé un terme pour cela : <em>fatigue JavaScript</em>. Voir [How to Manage JavaScript Fatigue on auth0](https://auth0.com/blog/how-to-manage-javascript-fatigue/) ou [JavaScript fatigue on Medium](https://medium.com/@ericclemmons/javascript-fatigue-48d4011b6fc4).
 
-Vous souffrirez vous-même de JavaScript fatigue pendant ce cours. Heureusement pour nous, il existe plusieurs façons de lisser la courbe d'apprentissage, et nous pouvons commencer par le codage au lieu de la configuration. Nous ne pouvons pas complètement éviter la configuration, mais nous pouvons joyeusement aller de l'avant dans les prochaines semaines tout en évitant pourl'instant l'exploration des enfers de la configuration. 
+Vous souffrirez vous-même de JavaScript fatigue pendant ce cours. Heureusement pour nous, il existe plusieurs façons de lisser la courbe d'apprentissage, et nous pouvons commencer par le codage au lieu de la configuration. Nous ne pouvons pas complètement éviter la configuration, mais nous pouvons joyeusement aller de l'avant dans les prochaines semaines tout en évitant pour l'instant l'exploration des enfers de la configuration. 
 
 </div>
 
